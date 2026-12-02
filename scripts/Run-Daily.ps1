@@ -25,6 +25,7 @@ $Node = @(
 if (-not $Node) { throw "Node.js was not found." }
 & $Node (Join-Path $PSScriptRoot "Build-GroundingReport.mjs")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& (Join-Path $PSScriptRoot "Send-Popup.ps1")
 
 Push-Location $Root
 try {

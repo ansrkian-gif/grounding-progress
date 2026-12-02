@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a3d3c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GI alert" />
+  <title>GI grounding alert</title>
+  <script>
+    document.write('<script src="alert-data.js?v=' + Date.now() + '"><\/script>');
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0a3d3c;
+      color: #fff;
+      padding: max(0.8rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+               max(0.8rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    }
+    .eyebrow { margin: 0; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; font-weight: 800; color: #9fd4cf; }
+    h1 { margin: 0.15rem 0 0.6rem; font-size: clamp(1.5rem, 6vw, 2rem); letter-spacing: -0.03em; }
+    ul { list-style: none; padding: 0; margin: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 0.55rem; }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.12);
+      padding: 0.7rem 0.85rem;
+    }
+    li b { font-size: clamp(1.15rem, 5vw, 1.6rem); font-weight: 700; }
+    li span { font-size: clamp(2.4rem, 12vw, 3.6rem); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 0.9; }
+    button {
+      margin-top: 0.7rem;
+      width: 100%;
+      border: 0;
+      min-height: 52px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: #fff;
+      color: #0a3d3c;
+    }
+  </style>
+</head>
+<body>
+  <main id="screen"></main>
+  <script>
+    (function () {
+      function beep() {
+        try {
+          var ctx = new (window.AudioContext || window.webkitAudioContext)();
+          var tone = ctx.createOscillator();
+          var gain = ctx.createGain();
+          tone.type = "sine";
+          tone.frequency.value = 880;
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+          tone.connect(gain);
+          gain.connect(ctx.destination);
+          tone.start();
+          tone.stop(ctx.currentTime + 0.46);
+        } catch (e) {}
+      }
+      var data = window.ALERT_DATA;
+      var screen = document.getElementById("screen");
+      if (!data) {
+        screen.textContent = "Alert is not ready yet.";
+        return;
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      }
+      var html = '<p class="eyebrow">GI grounding</p><h1>' + esc(data.generatedAt) + "</h1><ul>";
+      html += "<li><b>Sites closed</b><span>" + esc(data.closed) + "</span></li>";
+      html += "<li><b>Still open</b><span>" + esc(data.pending) + "</span></li>";
+      html += "<li><b>Per plan day</b><span>" + esc(data.rate) + "</span></li>";
+      html += "<li><b>Plan days left</b><span>" + esc(data.planDays) + "</span></li>";
+      html += '</ul><button type="button" id="clear">Clear</button>';
+      screen.innerHTML = html;
+      document.getElementById("clear").onclick = function () {
+        screen.innerHTML = "<h1>Cleared</h1>";
+      };
+      beep();
+      document.body.addEventListener("pointerdown", beep, { once: true });
+    })();
+  </script>
+</body>
+</html>
