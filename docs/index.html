@@ -176,12 +176,6 @@
     .rules { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--muted); }
     .rules li { margin: 0.4rem 0; line-height: 1.4; }
     .src { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 0.55rem 0.2rem; border-top: 1px solid var(--line); font-size: 0.92rem; vertical-align: top; }
-    th { color: var(--muted); font-size: 0.75rem; }
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    tr.fri td { color: var(--watch); }
-    tr.on td { background: #f3faf8; }
     .detail b { color: var(--ink); }
   </style>
 </head>
@@ -280,13 +274,7 @@
           if (pickedWeek !== null && weekOf[i] !== pickedWeek) return;
           html += '<button type="button" class="day' + (d.friday ? " fri" : "") + (pickedDay === i ? " on" : "") + '" data-day="' + i + '"><b>' + esc(d.count) + "</b><small>" + esc(d.label) + (d.friday ? " Fri" : "") + "</small></button>";
         });
-        html += "</div>";
-        html += '<table><thead><tr><th>Date</th><th class="num">Sites</th><th class="num">Total</th><th class="num">Open</th></tr></thead><tbody>';
-        (data.days || []).forEach(function (d, i) {
-          if (pickedWeek !== null && weekOf[i] !== pickedWeek) return;
-          html += '<tr class="' + (d.friday ? "fri" : "") + (pickedDay === i ? " on" : "") + '" data-day="' + i + '"><td>' + esc(d.full) + "<br><small>" + esc(d.weekday) + '</small></td><td class="num">' + esc(d.count) + '</td><td class="num">' + esc(d.running) + '</td><td class="num">' + esc(d.open) + "</td></tr>";
-        });
-        html += "</tbody></table></section>";
+        html += "</div></section>";
 
         html += '<section class="card"><h2>Closed by week</h2>';
         html += '<p class="note">Tap a week to show only those days. Sunday through Saturday. Friday sites sit inside the week total.</p>';
