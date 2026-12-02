@@ -596,14 +596,21 @@ function writePhone(stats) {
     planDays: payload.planDays,
   };
   fs.writeFileSync(path.join(dash, "alert-data.js"), `window.ALERT_DATA = ${JSON.stringify(alert)};\n`);
-  fs.writeFileSync(path.join(dash, "ntfy-title.txt"), "GI grounding\n");
+  fs.writeFileSync(
+    path.join(dash, "ntfy-title.txt"),
+    `${alert.closed} closed · ${alert.pending} open · ${alert.rate}/day · ${alert.planDays} days\n`,
+  );
   fs.writeFileSync(
     path.join(dash, "ntfy-body.txt"),
     `${alert.closed} closed\n${alert.pending} still open\n${alert.rate} per plan day\n${alert.planDays} plan days left\n`,
   );
+  fs.writeFileSync(
+    path.join(dash, "alert.txt"),
+    `${alert.closed} closed · ${alert.pending} open · ${alert.rate}/day · ${alert.planDays} days\n`,
+  );
   const docs = path.join(root, "docs");
   fs.mkdirSync(docs, { recursive: true });
-  for (const name of ["index.html", "alert.html", "pin-gate.js", "pin.js", "dashboard-data.js", "alert-data.js", "data.json", "sw.js", "manifest.webmanifest", "404.html", "icon-192.png", "icon-512.png"]) {
+  for (const name of ["index.html", "alert.html", "alert.txt", "pin-gate.js", "pin.js", "dashboard-data.js", "alert-data.js", "data.json", "sw.js", "manifest.webmanifest", "404.html", "icon-192.png", "icon-512.png"]) {
     const from = path.join(dash, name);
     if (fs.existsSync(from)) fs.copyFileSync(from, path.join(docs, name));
   }
