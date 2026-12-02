@@ -1,0 +1,7 @@
+*.xlsx
+*.mp4
+~$*
+daily-report.log
+dashboard/last-run.txt
+dashboard/pin.js
+dashboard/.pin-local.txt

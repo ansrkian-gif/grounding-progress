@@ -1,0 +1,20 @@
+{
+  "ranAt": "2026-12-02T20:26:13.067Z",
+  "windowStart": "2026-11-01 00:00:00",
+  "windowEnd": "2026-12-02 23:26:13",
+  "taskRowsInWindow": 91,
+  "uniqueSites": 90,
+  "repeatedSites": [
+    {
+      "siteId": "64",
+      "taskRows": 2,
+      "countedTask": "PLM-20261108-00000248",
+      "countedAt": "2026-11-10 11:22"
+    }
+  ],
+  "pending": 160,
+  "fridaySites": 6,
+  "planDays": 25,
+  "requiredPerPlanDay": 6.4,
+  "canvas": "C:\\Users\\HP\\.cursor\\projects\\c-Users-HP-OneDrive-Desktop-Project-Progress\\canvases\\grounding-progress.canvas.tsx"
+}

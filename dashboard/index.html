@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d3e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GI grounding" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>GI grounding progress</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <script>
+    (function () {
+      var v = Date.now();
+      ["pin.js", "pin-gate.js", "dashboard-data.js"].forEach(function (src) {
+        document.write('<script src="' + src + "?v=" + v + '"><\/script>');
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #e7f0ee;
+      --card: #fff;
+      --ink: #142523;
+      --muted: #5d706d;
+      --line: #d5e2de;
+      --teal: #0f6b66;
+      --deep: #0a3d3c;
+      --good: #1a7a4c;
+      --good-bg: #e5f6ec;
+      --watch: #9a5b08;
+      --watch-bg: #fff4e0;
+      --pad: max(0.9rem, env(safe-area-inset-left));
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100dvh;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--deep);
+      color: #f3faf8;
+      padding: max(0.55rem, env(safe-area-inset-top)) var(--pad) 0.75rem;
+    }
+    .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.7rem; }
+    .eyebrow {
+      margin: 0;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9fd4cf;
+      font-weight: 700;
+    }
+    h1 { margin: 0.12rem 0 0; font-size: 1.28rem; letter-spacing: -0.03em; line-height: 1.15; }
+    .sub { margin: 0.25rem 0 0; color: #d5e8e4; font-size: 0.84rem; line-height: 1.35; }
+    button.reload {
+      border: 1px solid rgba(255,255,255,.45);
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      padding: 0.55rem 0.9rem;
+      min-height: 44px;
+      min-width: 44px;
+    }
+    main {
+      width: min(680px, 100%);
+      margin: 0 auto;
+      padding: 0.85rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom));
+    }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .kpi, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .kpi { padding: 0.8rem 0.85rem 0.9rem; min-width: 0; }
+    .kpi span, .stat span { display: block; color: var(--muted); font-size: 0.75rem; font-weight: 700; }
+    .kpi b {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 1.85rem;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+    .kpi.good b { color: var(--good); }
+    .kpi.warn b { color: var(--watch); }
+    .card { padding: 0.9rem 0.9rem 1rem; margin-top: 0.7rem; }
+    .card h2 { margin: 0 0 0.35rem; font-size: 1.02rem; }
+    .note { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    .track { height: 14px; border-radius: 99px; background: #e4eeeb; overflow: hidden; margin: 0.7rem 0 0.4rem; }
+    .track i { display: block; height: 100%; background: var(--teal); }
+    .track span { display: none; }
+    .days {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding: 0.7rem 0 0.2rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .day {
+      flex: 0 0 auto;
+      width: 4.4rem;
+      border-radius: 14px;
+      text-align: center;
+      padding: 0.45rem 0.2rem 0.5rem;
+      background: var(--good-bg);
+      color: var(--good);
+    }
+    .day.fri { background: var(--watch-bg); color: var(--watch); }
+    .day b { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+    .day small { display: block; margin-top: 0.15rem; font-size: 0.68rem; font-weight: 800; }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2rem 0.7rem;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .row:first-of-type { border-top: 0; }
+    .who { font-weight: 700; min-width: 0; }
+    .who small { display: block; color: var(--muted); font-weight: 600; }
+    .score { font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+    .bar { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: #edf2f1; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--teal); }
+    .bar i.fri { background: #c4841d; }
+    .rules { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+    .rules li { margin: 0.4rem 0; line-height: 1.4; }
+    .src { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.55rem 0.2rem; border-top: 1px solid var(--line); font-size: 0.92rem; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.75rem; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.fri td { color: var(--watch); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <p class="eyebrow">Kuwait Ooredoo FMO</p>
+        <h1>GI grounding</h1>
+        <p class="sub" id="subline">1 Nov through today</p>
+      </div>
+      <button class="reload" type="button" id="reload">Reload</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <script>
+    (function () {
+      var data = window.DASHBOARD_DATA;
+      var app = document.getElementById("app");
+      document.getElementById("reload").onclick = function () {
+        var url = new URL(location.href);
+        url.searchParams.set("t", Date.now());
+        location.replace(url.toString());
+      };
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      if (!data) {
+        app.innerHTML = '<section class="card"><h2>Dashboard file is missing</h2><p class="note">The 7:00 PM job has not written the score yet.</p></section>';
+        return;
+      }
+      var pct = data.target ? Math.round((data.closed / data.target) * 1000) / 10 : 0;
+      document.getElementById("subline").textContent = data.windowLabel + " Kuwait";
+      var maxDay = 1;
+      (data.days || []).forEach(function (d) { if (d.count > maxDay) maxDay = d.count; });
+      var maxWeek = 1;
+      (data.weeks || []).forEach(function (w) { if (w.total > maxWeek) maxWeek = w.total; });
+
+      var html = "";
+      html += '<section class="kpis">';
+      html += '<div class="kpi good"><span>Sites closed</span><b>' + esc(data.closed) + '</b></div>';
+      html += '<div class="kpi"><span>Still open of ' + esc(data.target) + '</span><b>' + esc(data.pending) + '</b></div>';
+      html += '<div class="kpi warn"><span>Per plan day</span><b>' + esc(data.rate) + '</b></div>';
+      html += '<div class="kpi"><span>Plan days left</span><b>' + esc(data.planDays) + '</b></div>';
+      html += "</section>";
+
+      html += '<section class="card">';
+      html += '<h2>' + esc(data.closed) + ' of ' + esc(data.target) + ' sites</h2>';
+      html += '<div class="track"><i style="width:' + pct + '%"></i></div>';
+      html += '<p class="note">' + esc(pct) + '% closed. Each site ID counts once. ' + esc(data.fridayClosed) + ' of these sites were first closed on a Friday, and those stay in the ' + esc(data.closed) + '.</p>';
+      html += "</section>";
+
+      html += '<section class="card"><h2>Pace to 31 Dec</h2>';
+      html += '<p class="note"><strong>' + esc(data.pending) + ' ÷ ' + esc(data.planDays) + ' = ' + esc(data.rate) + ' sites per plan day.</strong> ';
+      if (data.highDays) {
+        html += esc(data.lowDays) + ' plan days at ' + esc(data.base) + ' and ' + esc(data.highDays) + ' plan days at ' + esc(data.base + 1) + ' also land on ' + esc(data.pending) + '. ';
+      }
+      if (data.finish) {
+        html += 'A flat ' + esc(data.pace) + ' per plan day finishes on ' + esc(data.finish) + ', when ' + esc(data.lastDayNeed) + ' of that day are still needed.';
+      }
+      html += '</p><ul class="rules">';
+      html += '<li>Plan starts ' + esc(data.planStart) + ' and runs through 31 Dec 2026.</li>';
+      html += '<li>Fridays left out: ' + esc((data.fridaysLeft || []).join(", ")) + '.</li>';
+      html += '<li>Saturdays kept in: ' + esc((data.saturdays || []).join(", ")) + '.</li>';
+      html += '</ul></section>';
+
+      html += '<section class="card"><h2>Closed by date</h2>';
+      html += '<p class="note">Swipe the days. Friday is marked. The number is unique sites first closed that day.</p>';
+      html += '<div class="days">';
+      (data.days || []).forEach(function (d) {
+        html += '<div class="day' + (d.friday ? " fri" : "") + '"><b>' + esc(d.count) + '</b><small>' + esc(d.label) + (d.friday ? " Fri" : "") + '</small></div>';
+      });
+      html += '</div>';
+      html += '<table><thead><tr><th>Date</th><th class="num">Sites</th><th class="num">Total</th><th class="num">Open</th></tr></thead><tbody>';
+      (data.days || []).forEach(function (d) {
+        html += '<tr class="' + (d.friday ? "fri" : "") + '"><td>' + esc(d.full) + '<br><small>' + esc(d.weekday) + '</small></td><td class="num">' + esc(d.count) + '</td><td class="num">' + esc(d.running) + '</td><td class="num">' + esc(d.open) + '</td></tr>';
+      });
+      html += '</tbody></table></section>';
+
+      html += '<section class="card"><h2>Closed by week</h2>';
+      html += '<p class="note">Sunday through Saturday. Friday sites sit inside the week total.</p>';
+      (data.weeks || []).forEach(function (w) {
+        var width = Math.round((w.total / maxWeek) * 100);
+        html += '<div class="row"><div class="who">' + esc(w.range) + '<small>' + esc(w.friday) + ' on Friday</small></div><div class="score">' + esc(w.total) + '</div>';
+        html += '<div class="bar"><i class="' + (w.friday ? "fri" : "") + '" style="width:' + width + '%"></i></div></div>';
+      });
+      html += '</section>';
+
+      if ((data.repeats || []).length) {
+        html += '<section class="card"><h2>Repeated site IDs</h2>';
+        html += '<p class="note">More than one task row for the same site still counts as 1, on the earliest completion.</p>';
+        data.repeats.forEach(function (r) {
+          html += '<div class="row"><div class="who">Site ' + esc(r.siteId) + '<small>' + esc(r.rows) + ' rows · counted ' + esc(r.counted) + '</small></div><div class="score">1</div></div>';
+        });
+        html += '</section>';
+      }
+
+      html += '<p class="src">Updated ' + esc(data.generatedAt) + ' Kuwait. Workbook saved ' + esc(data.fileSaved) + '. ' + esc(data.rawRows) + ' task rows became ' + esc(data.closed) + ' sites. This page rebuilds every day at 7:00 PM.</p>';
+      app.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
