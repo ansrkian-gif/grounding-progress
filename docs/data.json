@@ -1,0 +1,258 @@
+{
+  "generatedAt": "2 Dec 2026 23:30",
+  "windowLabel": "1 Nov 2026 00:00 – 2 Dec 2026 23:30",
+  "fileSaved": "2 Dec 2026 22:32",
+  "target": 250,
+  "closed": 90,
+  "pending": 160,
+  "fridayClosed": 6,
+  "otherClosed": 84,
+  "rawRows": 91,
+  "planDays": 25,
+  "rate": "6.4",
+  "pace": 7,
+  "finish": "Tuesday 29 Dec 2026",
+  "lastDayNeed": 6,
+  "base": 6,
+  "lowDays": 15,
+  "highDays": 10,
+  "planStart": "3 Dec 2026",
+  "fridaysLeft": [
+    "4 Dec",
+    "11 Dec",
+    "18 Dec",
+    "25 Dec"
+  ],
+  "saturdays": [
+    "5 Dec",
+    "12 Dec",
+    "19 Dec",
+    "26 Dec"
+  ],
+  "days": [
+    {
+      "label": "2 Nov",
+      "full": "2 Nov 2026",
+      "weekday": "Monday",
+      "friday": false,
+      "count": 2,
+      "running": 2,
+      "open": 248
+    },
+    {
+      "label": "3 Nov",
+      "full": "3 Nov 2026",
+      "weekday": "Tuesday",
+      "friday": false,
+      "count": 4,
+      "running": 6,
+      "open": 244
+    },
+    {
+      "label": "4 Nov",
+      "full": "4 Nov 2026",
+      "weekday": "Wednesday",
+      "friday": false,
+      "count": 6,
+      "running": 12,
+      "open": 238
+    },
+    {
+      "label": "5 Nov",
+      "full": "5 Nov 2026",
+      "weekday": "Thursday",
+      "friday": false,
+      "count": 4,
+      "running": 16,
+      "open": 234
+    },
+    {
+      "label": "7 Nov",
+      "full": "7 Nov 2026",
+      "weekday": "Saturday",
+      "friday": false,
+      "count": 6,
+      "running": 22,
+      "open": 228
+    },
+    {
+      "label": "10 Nov",
+      "full": "10 Nov 2026",
+      "weekday": "Tuesday",
+      "friday": false,
+      "count": 4,
+      "running": 26,
+      "open": 224
+    },
+    {
+      "label": "11 Nov",
+      "full": "11 Nov 2026",
+      "weekday": "Wednesday",
+      "friday": false,
+      "count": 8,
+      "running": 34,
+      "open": 216
+    },
+    {
+      "label": "12 Nov",
+      "full": "12 Nov 2026",
+      "weekday": "Thursday",
+      "friday": false,
+      "count": 12,
+      "running": 46,
+      "open": 204
+    },
+    {
+      "label": "13 Nov",
+      "full": "13 Nov 2026",
+      "weekday": "Friday",
+      "friday": true,
+      "count": 3,
+      "running": 49,
+      "open": 201
+    },
+    {
+      "label": "14 Nov",
+      "full": "14 Nov 2026",
+      "weekday": "Saturday",
+      "friday": false,
+      "count": 3,
+      "running": 52,
+      "open": 198
+    },
+    {
+      "label": "15 Nov",
+      "full": "15 Nov 2026",
+      "weekday": "Sunday",
+      "friday": false,
+      "count": 6,
+      "running": 58,
+      "open": 192
+    },
+    {
+      "label": "17 Nov",
+      "full": "17 Nov 2026",
+      "weekday": "Tuesday",
+      "friday": false,
+      "count": 3,
+      "running": 61,
+      "open": 189
+    },
+    {
+      "label": "18 Nov",
+      "full": "18 Nov 2026",
+      "weekday": "Wednesday",
+      "friday": false,
+      "count": 3,
+      "running": 64,
+      "open": 186
+    },
+    {
+      "label": "24 Nov",
+      "full": "24 Nov 2026",
+      "weekday": "Tuesday",
+      "friday": false,
+      "count": 3,
+      "running": 67,
+      "open": 183
+    },
+    {
+      "label": "27 Nov",
+      "full": "27 Nov 2026",
+      "weekday": "Friday",
+      "friday": true,
+      "count": 3,
+      "running": 70,
+      "open": 180
+    },
+    {
+      "label": "29 Nov",
+      "full": "29 Nov 2026",
+      "weekday": "Sunday",
+      "friday": false,
+      "count": 4,
+      "running": 74,
+      "open": 176
+    },
+    {
+      "label": "30 Nov",
+      "full": "30 Nov 2026",
+      "weekday": "Monday",
+      "friday": false,
+      "count": 5,
+      "running": 79,
+      "open": 171
+    },
+    {
+      "label": "1 Dec",
+      "full": "1 Dec 2026",
+      "weekday": "Tuesday",
+      "friday": false,
+      "count": 4,
+      "running": 83,
+      "open": 167
+    },
+    {
+      "label": "2 Dec",
+      "full": "2 Dec 2026",
+      "weekday": "Wednesday",
+      "friday": false,
+      "count": 7,
+      "running": 90,
+      "open": 160
+    }
+  ],
+  "weeks": [
+    {
+      "label": "1 Nov–7 Nov",
+      "range": "1 Nov 2026 – 7 Nov 2026",
+      "total": 22,
+      "friday": 0,
+      "other": 22,
+      "running": 22
+    },
+    {
+      "label": "8 Nov–14 Nov",
+      "range": "8 Nov 2026 – 14 Nov 2026",
+      "total": 30,
+      "friday": 3,
+      "other": 27,
+      "running": 52
+    },
+    {
+      "label": "15 Nov–21 Nov",
+      "range": "15 Nov 2026 – 21 Nov 2026",
+      "total": 12,
+      "friday": 0,
+      "other": 12,
+      "running": 64
+    },
+    {
+      "label": "22 Nov–28 Nov",
+      "range": "22 Nov 2026 – 28 Nov 2026",
+      "total": 6,
+      "friday": 3,
+      "other": 3,
+      "running": 70
+    },
+    {
+      "label": "29 Nov–2 Dec",
+      "range": "29 Nov 2026 – 2 Dec 2026 (week to 5 Dec 2026)",
+      "total": 20,
+      "friday": 0,
+      "other": 20,
+      "running": 90
+    }
+  ],
+  "repeats": [
+    {
+      "siteId": "64",
+      "rows": 2,
+      "counted": "10 Nov 2026 11:22",
+      "taskId": "PLM-20261108-00000248",
+      "ignored": [
+        "PLM-20261109-00000258 10 Nov 2026 15:12"
+      ]
+    }
+  ]
+}

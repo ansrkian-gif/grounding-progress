@@ -28,7 +28,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Push-Location $Root
 try {
-    git add -- "dashboard/dashboard-data.js" "dashboard/data.json" | Out-Null
+    git add -- "dashboard/dashboard-data.js" "dashboard/data.json" "docs" | Out-Null
     $dirty = git diff --cached --name-only
     if ($dirty) {
         git commit -m "Update the grounding phone dashboard."

@@ -588,6 +588,12 @@ function writePhone(stats) {
   };
   fs.writeFileSync(path.join(dash, "data.json"), JSON.stringify(payload, null, 2));
   fs.writeFileSync(path.join(dash, "dashboard-data.js"), `window.DASHBOARD_DATA = ${JSON.stringify(payload)};\n`);
+  const docs = path.join(root, "docs");
+  fs.mkdirSync(docs, { recursive: true });
+  for (const name of ["index.html", "pin-gate.js", "pin.js", "dashboard-data.js", "data.json", "sw.js", "manifest.webmanifest", "404.html", "icon-192.png", "icon-512.png"]) {
+    const from = path.join(dash, name);
+    if (fs.existsSync(from)) fs.copyFileSync(from, path.join(docs, name));
+  }
 }
 
 function main() {
