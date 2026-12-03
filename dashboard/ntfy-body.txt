@@ -1,4 +1,4 @@
-90 closed
-160 still open
-6.4 per plan day
-25 plan days left
+96 closed
+154 still open
+6.42 per plan day
+24 plan days left
