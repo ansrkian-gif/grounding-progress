@@ -616,7 +616,7 @@ function writePhone(stats) {
   );
   fs.writeFileSync(
     path.join(dash, "alert.txt"),
-    `GI GROUNDING · TODAY ${alert.today} · ${alert.closed} CLOSED · ${alert.pending} STILL OPEN · ${alert.rate} PER PLAN DAY · ${alert.planDays} PLAN DAYS`,
+    `TODAY ${alert.today} · ${alert.closed} CLOSED · ${alert.pending} OPEN · ${alert.rate} · ${alert.planDays}`,
   );
   const docs = path.join(root, "docs");
   fs.mkdirSync(docs, { recursive: true });
