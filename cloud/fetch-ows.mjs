@@ -321,6 +321,16 @@ async function loginIfNeeded(page) {
   return true;
 }
 
+async function dismissPasswordExpiry(page) {
+  const later = await firstVisible(page, (c) => c.getByRole("button", { name: /Change Later/i }));
+  if (!later) return false;
+  await later.click();
+  await page.waitForTimeout(8000);
+  await page.waitForLoadState("networkidle").catch(() => {});
+  console.log("Passed password expiry notice", page.url());
+  return true;
+}
+
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({
   acceptDownloads: true,
@@ -336,16 +346,16 @@ try {
   console.log("goto", resp?.status(), page.url());
   await page.waitForTimeout(4000);
   await loginIfNeeded(page);
+  await dismissPasswordExpiry(page);
   await shot(page, "01-after-login.png");
   await debugDump(page, "01-after-login.txt");
 
-  if (!/homepage|portal|Query/i.test(page.url())) {
+  const onQueryApp = /homepage\.html/i.test(page.url()) && !/dspcas\/login/i.test(page.url());
+  if (!onQueryApp) {
     await page.goto(homeUrl, { waitUntil: "load", timeout: 90000 });
     await page.waitForTimeout(5000);
     await loginIfNeeded(page);
-  } else if (!page.url().includes("Query")) {
-    await page.goto(homeUrl, { waitUntil: "load", timeout: 90000 });
-    await page.waitForTimeout(5000);
+    await dismissPasswordExpiry(page);
   }
 
   await shot(page, "02-query-page.png");
