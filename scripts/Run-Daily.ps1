@@ -5,6 +5,7 @@ $Target = Join-Path $Root "Grounding installation progress.xlsx"
 $Downloads = Join-Path $env:USERPROFILE "Downloads"
 $Log = Join-Path $Root "dashboard\last-run.txt"
 New-Item -ItemType Directory -Force -Path (Split-Path $Log) | Out-Null
+$copied = $false
 
 if ((Test-Path -LiteralPath $Target) -and (Test-Path -LiteralPath $Downloads)) {
     $current = (Get-Item -LiteralPath $Target).LastWriteTime
@@ -14,8 +15,15 @@ if ((Test-Path -LiteralPath $Target) -and (Test-Path -LiteralPath $Downloads)) {
         Select-Object -First 1
     if ($fresh) {
         Copy-Item -LiteralPath $fresh.FullName -Destination $Target -Force
+        $copied = $true
         Add-Content -LiteralPath $Log -Value "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') copied $($fresh.Name)"
     }
+}
+
+if (-not $copied) {
+    Add-Content -LiteralPath $Log -Value "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') no new export on this PC; the 7 PM cloud extract owns the phone page"
+    Write-Host "No new export on this PC. The 7 PM cloud extract owns the phone page."
+    exit 0
 }
 
 $Node = @(
