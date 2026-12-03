@@ -103,7 +103,11 @@ function formatRate(value) {
 function readWorkbook(file) {
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "grounding-"));
   try {
-    execFileSync("tar", ["-xf", file, "-C", outDir], { stdio: "pipe" });
+    try {
+      execFileSync("tar", ["-xf", file, "-C", outDir], { stdio: "pipe" });
+    } catch {
+      execFileSync("unzip", ["-o", file, "-d", outDir], { stdio: "pipe" });
+    }
     const ssXml = fs.readFileSync(path.join(outDir, "xl", "sharedStrings.xml"), "utf8");
     const sheet = fs.readFileSync(path.join(outDir, "xl", "worksheets", "sheet1.xml"), "utf8");
     const strings = [];

@@ -6,3 +6,6 @@ dashboard/last-run.txt
 dashboard/pin.js
 dashboard/.pin-local.txt
 ntfy-topic.txt
+cloud/extract.xlsx
+cloud/*.png
+cloud/*.txt
