@@ -29,6 +29,8 @@
     "19 Dec",
     "26 Dec"
   ],
+  "today": 6,
+  "todayLabel": "3 Dec",
   "days": [
     {
       "label": "2 Nov",

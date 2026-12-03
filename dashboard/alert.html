@@ -80,6 +80,7 @@
         return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
       }
       var html = '<p class="eyebrow">GI grounding</p><h1>' + esc(data.generatedAt) + "</h1><ul>";
+      html += "<li><b>Today " + esc(data.todayLabel) + "</b><span>" + esc(data.today) + "</span></li>";
       html += "<li><b>Sites closed</b><span>" + esc(data.closed) + "</span></li>";
       html += "<li><b>Still open</b><span>" + esc(data.pending) + "</span></li>";
       html += "<li><b>Per plan day</b><span>" + esc(data.rate) + "</span></li>";

@@ -89,6 +89,24 @@
       padding: 0.85rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom));
     }
     .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .today {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.15rem 0.8rem;
+      width: 100%;
+      margin: 0 0 0.7rem;
+      padding: 0.85rem 0.9rem;
+      border: 0;
+      border-radius: 16px;
+      background: var(--good-bg);
+      color: var(--good);
+      min-height: 44px;
+    }
+    .today.on { outline: 2px solid var(--deep); }
+    .today span { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .today b { font-size: 2.4rem; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .today small { grid-column: 1 / -1; font-size: 0.82rem; font-weight: 650; }
     .kpi, .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -219,6 +237,7 @@
         "GI grounding progress",
         data.closed + " of " + data.target + " sites closed (" + pct + "%).",
         data.pending + " still open.",
+        "Today (" + data.todayLabel + "): " + data.today + " sites closed.",
         "Required pace: " + data.rate + " sites per plan day to finish by 31 Dec.",
         "Friday closures are included. Fridays are left out of the pace.",
         page
@@ -243,6 +262,9 @@
           var d = data.days[pickedDay];
           return "<h2>" + esc(d.full) + "</h2><p class=\"note\"><b>" + esc(d.count) + "</b> unique sites first closed on " + esc(d.weekday) + (d.friday ? ". This Friday stays in the score." : ".") + " Running total <b>" + esc(d.running) + "</b>. Still open <b>" + esc(d.open) + "</b> of " + esc(data.target) + ".</p>";
         }
+        if (pickedKpi === "today") {
+          return "<h2>" + esc(data.today) + " closed today</h2><p class=\"note\">Unique sites first closed on " + esc(data.todayLabel) + ". This count is already inside the " + esc(data.closed) + ".</p>";
+        }
         if (pickedKpi === "open") {
           return "<h2>" + esc(data.pending) + " sites still open</h2><p class=\"note\">" + esc(data.closed) + " of " + esc(data.target) + " are closed. The open sites are " + esc(data.pending) + ".</p>";
         }
@@ -259,6 +281,7 @@
 
       function render() {
         var html = "";
+        html += '<button type="button" class="today' + (pickedKpi === "today" && pickedDay === null ? " on" : "") + '" data-kpi="today"><span>Today\'s output · ' + esc(data.todayLabel) + '</span><b>' + esc(data.today) + "</b><small>Unique sites first closed today</small></button>";
         html += '<section class="kpis">';
         html += '<button type="button" class="kpi good' + (pickedKpi === "closed" && pickedDay === null ? " on" : "") + '" data-kpi="closed"><span>Sites closed</span><b>' + esc(data.closed) + "</b></button>";
         html += '<button type="button" class="kpi' + (pickedKpi === "open" && pickedDay === null ? " on" : "") + '" data-kpi="open"><span>Still open of ' + esc(data.target) + '</span><b>' + esc(data.pending) + "</b></button>";

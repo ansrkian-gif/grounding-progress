@@ -299,6 +299,7 @@ function analyze(asOf) {
     lowDays: highDays === 0 ? planDays : lowDays,
     highDays,
     saturdays: plan.filter((day) => day.getDay() === 6),
+    todayCount: (byDay.get(dayKey(asOf)) || { count: 0 }).count,
   };
 }
 
@@ -426,6 +427,7 @@ export default function GroundingProgress() {
         ${stats.fridayClosed} sites were first closed on a Friday, and they stay inside the ${stats.closed} and inside their week totals.
         The pace uses ${stats.planDays} days and leaves out ${fridaySkipText}. Saturdays stay in the plan: ${saturdayText}.
         The run time is the close of the scored day, so the plan starts the next calendar day.
+        Today's output is ${stats.todayCount} unique sites first closed on ${shortDay(stats.asOf)}.
       </Callout>
 ${repeatBlock}
 
@@ -565,6 +567,8 @@ function writePhone(stats) {
     planStart: planStartFrom(stats),
     fridaysLeft: stats.skippedFridays.map(shortDay),
     saturdays: stats.saturdays.map(shortDay),
+    today: stats.todayCount,
+    todayLabel: shortDay(stats.asOf),
     days: stats.dayRows.map((row) => ({
       label: row.label,
       full: row.full,
@@ -598,19 +602,21 @@ function writePhone(stats) {
     pending: payload.pending,
     rate: payload.rate,
     planDays: payload.planDays,
+    today: payload.today,
+    todayLabel: payload.todayLabel,
   };
   fs.writeFileSync(path.join(dash, "alert-data.js"), `window.ALERT_DATA = ${JSON.stringify(alert)};\n`);
   fs.writeFileSync(
     path.join(dash, "ntfy-title.txt"),
-    `${alert.closed} closed · ${alert.pending} open · ${alert.rate}/day · ${alert.planDays} days\n`,
+    `GI GROUNDING · TODAY ${alert.today} · ${alert.closed} closed · ${alert.pending} open · ${alert.rate}/day · ${alert.planDays} days\n`,
   );
   fs.writeFileSync(
     path.join(dash, "ntfy-body.txt"),
-    `${alert.closed} closed\n${alert.pending} still open\n${alert.rate} per plan day\n${alert.planDays} plan days left\n`,
+    `Today ${alert.todayLabel}: ${alert.today}\n${alert.closed} closed\n${alert.pending} still open\n${alert.rate} per plan day\n${alert.planDays} plan days left\n`,
   );
   fs.writeFileSync(
     path.join(dash, "alert.txt"),
-    `${alert.closed} closed · ${alert.pending} open · ${alert.rate}/day · ${alert.planDays} days`,
+    `GI GROUNDING · TODAY ${alert.today} · ${alert.closed} CLOSED · ${alert.pending} STILL OPEN · ${alert.rate} PER PLAN DAY · ${alert.planDays} PLAN DAYS`,
   );
   const docs = path.join(root, "docs");
   fs.mkdirSync(docs, { recursive: true });
@@ -647,7 +653,7 @@ function main() {
   summary.windowEnd = `${dayKey(asOf)} ${clock(asOf)}:${String(asOf.getSeconds()).padStart(2, "0")}`;
   fs.writeFileSync(reportPath, JSON.stringify(summary, null, 2));
   log(
-    `sites=${stats.closed} pending=${stats.pending} repeats=${stats.repeats.length} planDays=${stats.planDays} rate=${formatRate(stats.rate)}`,
+    `sites=${stats.closed} pending=${stats.pending} today=${stats.todayCount} repeats=${stats.repeats.length} planDays=${stats.planDays} rate=${formatRate(stats.rate)}`,
   );
 }
 
