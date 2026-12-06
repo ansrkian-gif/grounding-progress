@@ -62,7 +62,8 @@
       font-weight: 700;
     }
     h1 { margin: 0.12rem 0 0; font-size: 1.28rem; letter-spacing: -0.03em; line-height: 1.15; }
-    .sub { margin: 0.25rem 0 0; color: #d5e8e4; font-size: 0.84rem; line-height: 1.35; }
+    .parties { margin: 0.35rem 0 0; color: #fff; font-size: 0.84rem; font-weight: 700; line-height: 1.35; }
+    .sub { margin: 0.2rem 0 0; color: #d5e8e4; font-size: 0.84rem; line-height: 1.35; }
     .actions { display: flex; flex-direction: column; gap: 0.35rem; flex: 0 0 auto; }
     button.share, button.reload {
       display: inline-flex;
@@ -203,6 +204,7 @@
       <div>
         <p class="eyebrow">Kuwait Ooredoo FMO</p>
         <h1>GI grounding</h1>
+        <p class="parties">Customer Ooredoo · Subcontractor Oraxel</p>
         <p class="sub" id="subline">1 Nov through today</p>
       </div>
       <div class="actions">
@@ -242,7 +244,11 @@
         g.fillRect(0, 0, w, h);
         g.fillStyle = "#9fd4cf";
         g.font = "800 42px system-ui, sans-serif";
-        g.fillText("GI GROUNDING", 80, 120);
+        g.fillText("GI GROUNDING", 80, 110);
+        g.fillStyle = "#b7ddd8";
+        g.font = "700 32px system-ui, sans-serif";
+        g.fillText("CUSTOMER  OOREDOO", 80, 175);
+        g.fillText("SUBCONTRACTOR  ORAXEL", 80, 225);
         function paint(value, caption, x, y) {
           g.fillStyle = "#ffffff";
           g.font = "800 132px system-ui, sans-serif";
@@ -251,11 +257,11 @@
           g.font = "700 34px system-ui, sans-serif";
           g.fillText(caption, x, y + 58);
         }
-        paint(data.today, "TODAY", 80, 340);
-        paint(data.closed, "CLOSED", 80, 640);
-        paint(data.pending, "STILL OPEN", 580, 640);
-        paint(data.rate, "PER PLAN DAY", 80, 980);
-        paint(data.planDays, "PLAN DAYS", 580, 980);
+        paint(data.today, "TODAY", 80, 420);
+        paint(data.closed, "CLOSED", 80, 720);
+        paint(data.pending, "STILL OPEN", 580, 720);
+        paint(data.rate, "PER PLAN DAY", 80, 1060);
+        paint(data.planDays, "PLAN DAYS", 580, 1060);
         var bytes = Uint8Array.from(atob(c.toDataURL("image/png").split(",")[1]), function (ch) { return ch.charCodeAt(0); });
         return new File([bytes], "gi-grounding.png", { type: "image/png" });
       }
@@ -267,6 +273,8 @@
           return;
         }
         var lines = [
+          "Customer Ooredoo",
+          "Subcontractor Oraxel",
           "Today " + data.today,
           "Closed " + data.closed,
           "Pending " + data.pending,
