@@ -64,7 +64,7 @@
     h1 { margin: 0.12rem 0 0; font-size: 1.28rem; letter-spacing: -0.03em; line-height: 1.15; }
     .sub { margin: 0.25rem 0 0; color: #d5e8e4; font-size: 0.84rem; line-height: 1.35; }
     .actions { display: flex; flex-direction: column; gap: 0.35rem; flex: 0 0 auto; }
-    a.share, button.reload {
+    button.share, button.reload {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -77,7 +77,7 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    a.share { background: #fff; color: var(--deep); }
+    button.share { border: 0; background: #fff; color: var(--deep); cursor: pointer; }
     button.reload {
       border: 1px solid rgba(255,255,255,.45);
       background: transparent;
@@ -206,7 +206,7 @@
         <p class="sub" id="subline">1 Nov through today</p>
       </div>
       <div class="actions">
-        <a class="share" id="share" href="#">WhatsApp</a>
+        <button class="share" id="share" type="button">WhatsApp</button>
         <button class="reload" type="button" id="reload">Reload</button>
       </div>
     </div>
@@ -232,18 +232,49 @@
         return;
       }
       var pct = data.target ? Math.round((data.closed / data.target) * 1000) / 10 : 0;
-      var page = "https://ansrkian-gif.github.io/grounding-progress/";
-      var shareText = [
-        "GI grounding progress",
-        data.closed + " of " + data.target + " sites closed (" + pct + "%).",
-        data.pending + " still open.",
-        "Today (" + data.todayLabel + "): " + data.today + " sites closed.",
-        "Required pace: " + data.rate + " sites per plan day to finish by 31 Dec.",
-        "Friday closures are included. Fridays are left out of the pace.",
-        page
-      ].join("\n");
-      var shareUrl = "https://wa.me/?text=" + encodeURIComponent(shareText);
-      document.getElementById("share").href = shareUrl;
+      function summaryFile() {
+        var w = 1080, h = 1260;
+        var c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        var g = c.getContext("2d");
+        g.fillStyle = "#0c4c48";
+        g.fillRect(0, 0, w, h);
+        g.fillStyle = "#9fd4cf";
+        g.font = "800 42px system-ui, sans-serif";
+        g.fillText("GI GROUNDING", 80, 120);
+        function paint(value, caption, x, y) {
+          g.fillStyle = "#ffffff";
+          g.font = "800 132px system-ui, sans-serif";
+          g.fillText(String(value), x, y);
+          g.fillStyle = "#b7ddd8";
+          g.font = "700 34px system-ui, sans-serif";
+          g.fillText(caption, x, y + 58);
+        }
+        paint(data.today, "TODAY", 80, 340);
+        paint(data.closed, "CLOSED", 80, 640);
+        paint(data.pending, "STILL OPEN", 580, 640);
+        paint(data.rate, "PER PLAN DAY", 80, 980);
+        paint(data.planDays, "PLAN DAYS", 580, 980);
+        var bytes = Uint8Array.from(atob(c.toDataURL("image/png").split(",")[1]), function (ch) { return ch.charCodeAt(0); });
+        return new File([bytes], "gi-grounding.png", { type: "image/png" });
+      }
+      document.getElementById("share").onclick = function () {
+        var file = summaryFile();
+        var imageShare = { files: [file] };
+        if (navigator.canShare && navigator.canShare(imageShare)) {
+          navigator.share(imageShare).catch(function () {});
+          return;
+        }
+        var lines = [
+          "Today " + data.today,
+          "Closed " + data.closed,
+          "Pending " + data.pending,
+          "Rate " + data.rate,
+          "Days " + data.planDays
+        ].join("\n");
+        location.href = "https://wa.me/?text=" + encodeURIComponent(lines);
+      };
       document.getElementById("subline").textContent = data.windowLabel + " Kuwait";
       var maxWeek = 1;
       (data.weeks || []).forEach(function (w) { if (w.total > maxWeek) maxWeek = w.total; });
