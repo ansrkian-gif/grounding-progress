@@ -1,21 +1,21 @@
 {
-  "generatedAt": "9 Dec 2026 04:28",
-  "windowLabel": "1 Nov 2026 00:00 – 9 Dec 2026 04:28",
-  "fileSaved": "9 Dec 2026 04:28",
+  "generatedAt": "9 Dec 2026 15:42",
+  "windowLabel": "1 Nov 2026 00:00 – 9 Dec 2026 15:42",
+  "fileSaved": "9 Dec 2026 15:42",
   "target": 250,
-  "closed": 120,
-  "pending": 130,
+  "closed": 122,
+  "pending": 128,
   "fridayClosed": 9,
-  "otherClosed": 111,
-  "rawRows": 121,
+  "otherClosed": 113,
+  "rawRows": 123,
   "planDays": 19,
-  "rate": "6.84",
+  "rate": "6.74",
   "pace": 7,
   "finish": "Thursday 31 Dec 2026",
-  "lastDayNeed": 4,
+  "lastDayNeed": 2,
   "base": 6,
-  "lowDays": 3,
-  "highDays": 16,
+  "lowDays": 5,
+  "highDays": 14,
   "planStart": "10 Dec 2026",
   "fridaysLeft": [
     "11 Dec",
@@ -27,7 +27,7 @@
     "19 Dec",
     "26 Dec"
   ],
-  "today": 0,
+  "today": 2,
   "todayLabel": "9 Dec",
   "days": [
     {
@@ -254,6 +254,15 @@
       "count": 5,
       "running": 120,
       "open": 130
+    },
+    {
+      "label": "9 Dec",
+      "full": "9 Dec 2026",
+      "weekday": "Wednesday",
+      "friday": false,
+      "count": 2,
+      "running": 122,
+      "open": 128
     }
   ],
   "weeks": [
@@ -300,10 +309,10 @@
     {
       "label": "6 Dec–9 Dec",
       "range": "6 Dec 2026 – 9 Dec 2026 (week to 12 Dec 2026)",
-      "total": 15,
+      "total": 17,
       "friday": 0,
-      "other": 15,
-      "running": 120
+      "other": 17,
+      "running": 122
     }
   ],
   "repeats": [
