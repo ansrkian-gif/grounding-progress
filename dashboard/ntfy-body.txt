@@ -1,5 +1,5 @@
-Today 10 Dec: 0
-122 closed
-128 still open
-7.11 per plan day
+Today 10 Dec: 1
+123 closed
+127 still open
+7.06 per plan day
 18 plan days left
