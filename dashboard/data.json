@@ -1,21 +1,21 @@
 {
-  "generatedAt": "14 Dec 2026 00:13",
-  "windowLabel": "1 Nov 2026 00:00 – 14 Dec 2026 00:13",
-  "fileSaved": "14 Dec 2026 00:13",
+  "generatedAt": "14 Dec 2026 15:35",
+  "windowLabel": "1 Nov 2026 00:00 – 14 Dec 2026 15:35",
+  "fileSaved": "14 Dec 2026 15:35",
   "target": 250,
-  "closed": 144,
-  "pending": 106,
+  "closed": 146,
+  "pending": 104,
   "fridayClosed": 12,
-  "otherClosed": 132,
-  "rawRows": 146,
+  "otherClosed": 134,
+  "rawRows": 148,
   "planDays": 15,
-  "rate": "7.07",
-  "pace": 8,
-  "finish": "Wednesday 30 Dec 2026",
-  "lastDayNeed": 2,
-  "base": 7,
-  "lowDays": 14,
-  "highDays": 1,
+  "rate": "6.93",
+  "pace": 7,
+  "finish": "Thursday 31 Dec 2026",
+  "lastDayNeed": 6,
+  "base": 6,
+  "lowDays": 1,
+  "highDays": 14,
   "planStart": "15 Dec 2026",
   "fridaysLeft": [
     "18 Dec",
@@ -25,7 +25,7 @@
     "19 Dec",
     "26 Dec"
   ],
-  "today": 0,
+  "today": 2,
   "todayLabel": "14 Dec",
   "days": [
     {
@@ -297,6 +297,15 @@
       "count": 6,
       "running": 144,
       "open": 106
+    },
+    {
+      "label": "14 Dec",
+      "full": "14 Dec 2026",
+      "weekday": "Monday",
+      "friday": false,
+      "count": 2,
+      "running": 146,
+      "open": 104
     }
   ],
   "weeks": [
@@ -351,10 +360,10 @@
     {
       "label": "13 Dec–14 Dec",
       "range": "13 Dec 2026 – 14 Dec 2026 (week to 19 Dec 2026)",
-      "total": 6,
+      "total": 8,
       "friday": 0,
-      "other": 6,
-      "running": 144
+      "other": 8,
+      "running": 146
     }
   ],
   "repeats": [
