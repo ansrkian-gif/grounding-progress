@@ -1,22 +1,22 @@
 {
-  "generatedAt": "14 Dec 2026 15:35",
-  "windowLabel": "1 Nov 2026 00:00 – 14 Dec 2026 15:35",
-  "fileSaved": "14 Dec 2026 15:35",
+  "generatedAt": "15 Dec 2026 20:29",
+  "windowLabel": "1 Nov 2026 00:00 – 15 Dec 2026 20:29",
+  "fileSaved": "15 Dec 2026 20:29",
   "target": 250,
-  "closed": 146,
-  "pending": 104,
+  "closed": 152,
+  "pending": 98,
   "fridayClosed": 12,
-  "otherClosed": 134,
-  "rawRows": 148,
-  "planDays": 15,
-  "rate": "6.93",
+  "otherClosed": 140,
+  "rawRows": 156,
+  "planDays": 14,
+  "rate": "7",
   "pace": 7,
   "finish": "Thursday 31 Dec 2026",
-  "lastDayNeed": 6,
-  "base": 6,
-  "lowDays": 1,
-  "highDays": 14,
-  "planStart": "15 Dec 2026",
+  "lastDayNeed": 7,
+  "base": 7,
+  "lowDays": 14,
+  "highDays": 0,
+  "planStart": "16 Dec 2026",
   "fridaysLeft": [
     "18 Dec",
     "25 Dec"
@@ -25,8 +25,8 @@
     "19 Dec",
     "26 Dec"
   ],
-  "today": 2,
-  "todayLabel": "14 Dec",
+  "today": 4,
+  "todayLabel": "15 Dec",
   "days": [
     {
       "label": "2 Nov",
@@ -303,9 +303,18 @@
       "full": "14 Dec 2026",
       "weekday": "Monday",
       "friday": false,
-      "count": 2,
-      "running": 146,
-      "open": 104
+      "count": 4,
+      "running": 148,
+      "open": 102
+    },
+    {
+      "label": "15 Dec",
+      "full": "15 Dec 2026",
+      "weekday": "Tuesday",
+      "friday": false,
+      "count": 4,
+      "running": 152,
+      "open": 98
     }
   ],
   "weeks": [
@@ -358,12 +367,12 @@
       "running": 138
     },
     {
-      "label": "13 Dec–14 Dec",
-      "range": "13 Dec 2026 – 14 Dec 2026 (week to 19 Dec 2026)",
-      "total": 8,
+      "label": "13 Dec–15 Dec",
+      "range": "13 Dec 2026 – 15 Dec 2026 (week to 19 Dec 2026)",
+      "total": 14,
       "friday": 0,
-      "other": 8,
-      "running": 146
+      "other": 14,
+      "running": 152
     }
   ],
   "repeats": [
@@ -383,6 +392,24 @@
       "taskId": "PLM-20261203-00000175",
       "ignored": [
         "PLM-20261210-00000060 11 Dec 2026 14:39"
+      ]
+    },
+    {
+      "siteId": "5701",
+      "rows": 2,
+      "counted": "4 Dec 2026 07:40",
+      "taskId": "PLM-20261203-00000168",
+      "ignored": [
+        "PLM-20261213-00000175 15 Dec 2026 10:12"
+      ]
+    },
+    {
+      "siteId": "5737",
+      "rows": 2,
+      "counted": "4 Dec 2026 06:41",
+      "taskId": "PLM-20261203-00000169",
+      "ignored": [
+        "PLM-20261213-00000167 15 Dec 2026 13:08"
       ]
     }
   ]
