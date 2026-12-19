@@ -1,1 +1,1 @@
-window.ALERT_DATA = {"generatedAt":"18 Dec 2026 18:41","closed":161,"pending":89,"rate":"7.42","planDays":12,"today":0,"todayLabel":"18 Dec"};
+window.ALERT_DATA = {"generatedAt":"19 Dec 2026 18:41","closed":166,"pending":84,"rate":"7.64","planDays":11,"today":5,"todayLabel":"19 Dec"};
