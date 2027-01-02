@@ -1,7 +1,7 @@
 {
-  "generatedAt": "31 Dec 2026 20:43",
-  "windowLabel": "1 Nov 2026 00:00 – 31 Dec 2026 20:43",
-  "fileSaved": "31 Dec 2026 20:43",
+  "generatedAt": "2 Jan 2027 20:04",
+  "windowLabel": "1 Nov 2026 00:00 – 2 Jan 2027 20:04",
+  "fileSaved": "2 Jan 2027 20:04",
   "target": 250,
   "closed": 201,
   "pending": 49,
@@ -16,11 +16,11 @@
   "base": 0,
   "lowDays": 0,
   "highDays": 0,
-  "planStart": "1 Jan 2027",
+  "planStart": "3 Jan 2027",
   "fridaysLeft": [],
   "saturdays": [],
   "today": 0,
-  "todayLabel": "31 Dec",
+  "todayLabel": "2 Jan",
   "days": [
     {
       "label": "2 Nov",
@@ -458,8 +458,8 @@
       "running": 197
     },
     {
-      "label": "27 Dec–31 Dec",
-      "range": "27 Dec 2026 – 31 Dec 2026 (week to 2 Jan 2027)",
+      "label": "27 Dec–2 Jan",
+      "range": "27 Dec 2026 – 2 Jan 2027",
       "total": 4,
       "friday": 0,
       "other": 4,
